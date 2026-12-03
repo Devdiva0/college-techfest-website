@@ -1,0 +1,867 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>TechFest 2027 · College Tech Fest</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=Figtree:wght@400;500;700&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --bg: #F1F3FF;
+            --surf: #fff;
+            --ink: #12143A;
+            --mute: #565b86;
+            --line: #d5d9f5;
+            --blue: #2B3BFF;
+            --mint: #7CF2C4;
+            --sun: #FFD23F;
+            --onblue: #fff;
+            --r: 18px;
+            box-sizing: border-box;
+            padding-top: env(safe-area-inset-top, 0px);
+            padding-bottom: env(safe-area-inset-bottom, 0px)
+        }
+
+        @media (prefers-color-scheme:dark) {
+            :root:not([data-theme="light"]) {
+                --bg: #0D0F2B;
+                --surf: #171a45;
+                --ink: #EEF0FF;
+                --mute: #a4a9d6;
+                --line: #2c3069;
+                --blue: #6C79FF
+            }
+        }
+
+        :root[data-theme="dark"] {
+            --bg: #0D0F2B;
+            --surf: #171a45;
+            --ink: #EEF0FF;
+            --mute: #a4a9d6;
+            --line: #2c3069;
+            --blue: #6C79FF
+        }
+
+        *,
+        *::before,
+        *::after {
+            box-sizing: inherit
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: calc(72px + env(safe-area-inset-top, 0px))
+        }
+
+        body {
+            margin: 0;
+            background: var(--bg);
+            color: var(--ink);
+            font: 400 1.0625rem/1.6 Figtree, system-ui, sans-serif
+        }
+
+        h1,
+        h2,
+        h3 {
+            font-family: 'Bricolage Grotesque', Figtree, system-ui, sans-serif;
+            line-height: 1.05;
+            margin: 0;
+            letter-spacing: -.02em
+        }
+
+        a {
+            color: inherit
+        }
+
+        :focus-visible {
+            outline: 3px solid var(--sun);
+            outline-offset: 2px
+        }
+
+        .wrap {
+            max-width: 1120px;
+            margin: 0 auto;
+            padding: 0 20px
+        }
+
+        section {
+            padding: 72px 0
+        }
+
+        h2 {
+            font-size: clamp(2rem, 5vw, 3rem);
+            margin-bottom: 12px
+        }
+
+        .lead {
+            color: var(--mute);
+            max-width: 56ch;
+            margin: 0 0 32px
+        }
+
+        body::before {
+            content: "";
+            position: fixed;
+            inset: 0 0 auto;
+            height: env(safe-area-inset-top, 0px);
+            background: var(--bg);
+            z-index: 30
+        }
+
+        header {
+            position: sticky;
+            top: env(safe-area-inset-top, 0px);
+            z-index: 20;
+            background: var(--bg);
+            border-bottom: 1px solid var(--line)
+        }
+
+        .bar {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            height: 64px
+        }
+
+        .logo {
+            font: 800 1.3rem 'Bricolage Grotesque', sans-serif;
+            text-decoration: none;
+            margin-right: auto
+        }
+
+        .logo span {
+            background: var(--sun);
+            color: #12143A;
+            padding: 0 6px;
+            border-radius: 6px
+        }
+
+        nav ul {
+            display: flex;
+            gap: 4px;
+            list-style: none;
+            margin: 0;
+            padding: 0
+        }
+
+        nav a {
+            display: block;
+            padding: 8px 12px;
+            border-radius: 999px;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: .95rem
+        }
+
+        nav a:hover,
+        nav a.on {
+            background: var(--blue);
+            color: var(--onblue)
+        }
+
+        .btn {
+            display: inline-block;
+            border: 0;
+            cursor: pointer;
+            font: 700 1rem Figtree, sans-serif;
+            padding: 13px 22px;
+            border-radius: 999px;
+            background: var(--blue);
+            color: var(--onblue);
+            text-decoration: none
+        }
+
+        .btn.alt {
+            background: var(--sun);
+            color: #12143A
+        }
+
+        .btn.ghost {
+            background: transparent;
+            color: var(--ink);
+            box-shadow: inset 0 0 0 2px var(--line)
+        }
+
+        .btn:hover {
+            filter: brightness(1.08)
+        }
+
+        .icon {
+            display: none;
+            background: none;
+            border: 0;
+            color: var(--ink);
+            font-size: 1.6rem;
+            cursor: pointer;
+            padding: 8px
+        }
+
+        #theme {
+            background: none;
+            border: 1px solid var(--line);
+            color: var(--ink);
+            border-radius: 999px;
+            width: 38px;
+            height: 38px;
+            cursor: pointer
+        }
+
+        .hero {
+            background: var(--blue);
+            color: #fff;
+            padding: 64px 0 56px;
+            overflow: hidden;
+            position: relative
+        }
+
+        .hero h1 {
+            font-size: clamp(2.8rem, 10vw, 7rem);
+            font-weight: 800;
+            max-width: 11ch
+        }
+
+        .hero p {
+            max-width: 46ch;
+            font-size: 1.15rem;
+            margin: 20px 0 28px
+        }
+
+        .hero .grid {
+            display: grid;
+            grid-template-columns: 1.3fr 1fr;
+            gap: 32px;
+            align-items: end
+        }
+
+        .dots {
+            position: absolute;
+            right: -60px;
+            top: -60px;
+            width: 340px;
+            height: 340px;
+            border-radius: 50%;
+            background: radial-gradient(circle, var(--mint) 0 3px, transparent 4px) 0 0/22px 22px;
+            opacity: .5
+        }
+
+        .count {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+            position: relative
+        }
+
+        .count div {
+            background: #fff;
+            color: #12143A;
+            border-radius: var(--r);
+            padding: 14px 6px;
+            text-align: center
+        }
+
+        .count b {
+            display: block;
+            font: 800 clamp(1.8rem, 5vw, 2.8rem) 'Bricolage Grotesque', sans-serif;
+            line-height: 1
+        }
+
+        .count small {
+            font-size: .8rem;
+            color: #565b86
+        }
+
+        .when {
+            margin: 10px 0 0;
+            font-size: .95rem
+        }
+
+        .tools {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 24px
+        }
+
+        .tools input,
+        .tools select,
+        form input,
+        form select,
+        form textarea {
+            font: inherit;
+            color: var(--ink);
+            background: var(--surf);
+            border: 2px solid var(--line);
+            border-radius: 12px;
+            padding: 11px 14px;
+            width: 100%
+        }
+
+        .tools input {
+            flex: 1 1 220px;
+            width: auto
+        }
+
+        .chips {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px
+        }
+
+        .chip {
+            border: 2px solid var(--line);
+            background: var(--surf);
+            color: var(--ink);
+            border-radius: 999px;
+            padding: 8px 16px;
+            font: 500 .95rem Figtree, sans-serif;
+            cursor: pointer
+        }
+
+        .chip[aria-pressed=true] {
+            background: var(--ink);
+            color: var(--bg);
+            border-color: var(--ink)
+        }
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 16px
+        }
+
+        .card {
+            background: var(--surf);
+            border: 1px solid var(--line);
+            border-radius: var(--r);
+            padding: 20px;
+            text-align: left;
+            cursor: pointer;
+            color: inherit;
+            font: inherit;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            transition: transform .15s
+        }
+
+        .card:hover {
+            transform: translateY(-3px)
+        }
+
+        .card h3 {
+            font-size: 1.4rem
+        }
+
+        .tag {
+            align-self: flex-start;
+            font-size: .8rem;
+            font-weight: 700;
+            padding: 2px 10px;
+            border-radius: 999px;
+            background: var(--mint);
+            color: #12143A
+        }
+
+        .meta {
+            color: var(--mute);
+            font-size: .92rem;
+            margin-top: auto
+        }
+
+        .empty {
+            padding: 32px;
+            border: 2px dashed var(--line);
+            border-radius: var(--r);
+            color: var(--mute);
+            grid-column: 1/-1
+        }
+
+        .tabs {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 20px;
+            flex-wrap: wrap
+        }
+
+        .tabs button {
+            border: 0;
+            background: var(--surf);
+            color: var(--ink);
+            padding: 10px 20px;
+            border-radius: 999px;
+            font: 700 1rem Figtree, sans-serif;
+            cursor: pointer;
+            border: 2px solid var(--line)
+        }
+
+        .tabs button[aria-selected=true] {
+            background: var(--blue);
+            color: var(--onblue);
+            border-color: var(--blue)
+        }
+
+        .tl {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            border-left: 3px solid var(--blue)
+        }
+
+        .tl li {
+            display: grid;
+            grid-template-columns: 90px 1fr;
+            gap: 12px;
+            padding: 12px 0 12px 20px;
+            position: relative
+        }
+
+        .tl li::before {
+            content: "";
+            position: absolute;
+            left: -9px;
+            top: 20px;
+            width: 15px;
+            height: 15px;
+            border-radius: 50%;
+            background: var(--sun);
+            border: 3px solid var(--bg)
+        }
+
+        .tl time {
+            font-weight: 700
+        }
+
+        .tl span {
+            color: var(--mute);
+            font-size: .92rem;
+            display: block
+        }
+
+        .people {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            gap: 16px
+        }
+
+        .person {
+            background: var(--surf);
+            border: 1px solid var(--line);
+            border-radius: var(--r);
+            padding: 20px
+        }
+
+        .av {
+            width: 64px;
+            height: 64px;
+            border-radius: 50%;
+            display: grid;
+            place-items: center;
+            font: 800 1.4rem 'Bricolage Grotesque', sans-serif;
+            color: #12143A;
+            margin-bottom: 12px
+        }
+
+        .person p {
+            margin: 4px 0 0;
+            color: var(--mute);
+            font-size: .95rem
+        }
+
+        .news {
+            display: grid;
+            gap: 12px
+        }
+
+        .news article {
+            background: var(--surf);
+            border-left: 6px solid var(--sun);
+            border-radius: 12px;
+            padding: 16px 20px
+        }
+
+        .news time {
+            color: var(--mute);
+            font-size: .85rem
+        }
+
+        .news h3 {
+            font-size: 1.2rem;
+            margin: 2px 0
+        }
+
+        .spons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px
+        }
+
+        .spons span {
+            border: 2px solid var(--line);
+            background: var(--surf);
+            border-radius: 14px;
+            padding: 16px 28px;
+            font: 700 1.1rem 'Bricolage Grotesque', sans-serif
+        }
+
+        .two {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px
+        }
+
+        form {
+            display: grid;
+            gap: 14px
+        }
+
+        label {
+            font-weight: 700;
+            font-size: .95rem;
+            display: grid;
+            gap: 6px
+        }
+
+        .err {
+            color: #d6204a;
+            font-weight: 500;
+            font-size: .88rem;
+            min-height: 1em
+        }
+
+        @media (prefers-color-scheme:dark) {
+            .err {
+                color: #ff8fa8
+            }
+        }
+
+        .ok {
+            background: var(--mint);
+            color: #12143A;
+            border-radius: var(--r);
+            padding: 24px
+        }
+
+        dialog {
+            border: 0;
+            border-radius: 24px;
+            padding: 28px;
+            max-width: 560px;
+            width: calc(100% - 32px);
+            background: var(--surf);
+            color: var(--ink)
+        }
+
+        dialog::backdrop {
+            background: rgba(10, 12, 40, .6)
+        }
+
+        dialog h3 {
+            font-size: 2rem;
+            margin: 8px 0 12px
+        }
+
+        dl {
+            display: grid;
+            grid-template-columns: auto 1fr;
+            gap: 6px 16px;
+            margin: 16px 0
+        }
+
+        dt {
+            color: var(--mute)
+        }
+
+        dd {
+            margin: 0;
+            font-weight: 500
+        }
+
+        footer {
+            border-top: 1px solid var(--line);
+            padding: 32px 0;
+            color: var(--mute);
+            font-size: .92rem
+        }
+
+        @media (max-width:820px) {
+            .icon {
+                display: block
+            }
+
+            nav {
+                position: absolute;
+                left: 0;
+                right: 0;
+                top: 100%;
+                background: var(--bg);
+                border-bottom: 1px solid var(--line);
+                display: none
+            }
+
+            nav.open {
+                display: block
+            }
+
+            nav ul {
+                flex-direction: column;
+                padding: 12px 20px
+            }
+
+            .hero .grid,
+            .two {
+                grid-template-columns: 1fr
+            }
+
+            section {
+                padding: 52px 0
+            }
+
+            .tl li {
+                grid-template-columns: 72px 1fr
+            }
+        }
+
+        @media (prefers-reduced-motion:reduce) {
+            * {
+                transition: none !important;
+                scroll-behavior: auto !important
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <div class="wrap bar">
+            <a class="logo" href="#top">Tech<span>Fest</span> 27</a>
+            <nav id="nav" aria-label="Main">
+                <ul>
+                    <li><a href="#events">Events</a></li>
+                    <li><a href="#schedule">Schedule</a></li>
+                    <li><a href="#speakers">Guests</a></li>
+                    <li><a href="#news">Updates</a></li>
+                    <li><a href="#register">Register</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </nav>
+            <button id="theme" aria-label="Toggle dark mode">◐</button>
+            <button class="icon" id="menu" aria-label="Open menu" aria-expanded="false" aria-controls="nav">☰</button>
+        </div>
+    </header>
+
+    <main id="top">
+        <div class="hero">
+            <div class="dots" aria-hidden="true"></div>
+            <div class="wrap grid">
+                <div>
+                    <h1>Build it. Break it. Win it.</h1>
+                    <p>Three days of coding battles, robots, AI workshops and talks from people building the products
+                        you use. Open to every college student.</p>
+                    <a class="btn alt" href="#register">Register for events</a> <a class="btn ghost"
+                        style="color:#fff;box-shadow:inset 0 0 0 2px rgba(255,255,255,.5)" href="#events">Browse
+                        events</a>
+                </div>
+                <div>
+                    <div class="count" role="timer" aria-live="off">
+                        <div><b id="d">--</b><small>days</small></div>
+                        <div><b id="h">--</b><small>hours</small></div>
+                        <div><b id="m">--</b><small>min</small></div>
+                        <div><b id="s">--</b><small>sec</small></div>
+                    </div>
+                    <p class="when">Starts 12 March 2027, 9:00 AM · Main Campus</p>
+                </div>
+            </div>
+        </div>
+
+        <section id="events">
+            <div class="wrap">
+                <h2>Events</h2>
+                <p class="lead">Filter by category or search by name. Select an event to see rules, prizes and team
+                    size.</p>
+                <div class="tools"><input id="q" type="search" placeholder="Search events" aria-label="Search events">
+                    <div class="chips" id="chips" role="group" aria-label="Categories"></div>
+                </div>
+                <div class="cards" id="cards"></div>
+            </div>
+        </section>
+
+        <section id="schedule" style="background:var(--surf)">
+            <div class="wrap">
+                <h2>Schedule</h2>
+                <p class="lead">Pick a day to see what’s on and where.</p>
+                <div class="tabs" role="tablist" id="tabs"></div>
+                <ul class="tl" id="tl"></ul>
+            </div>
+        </section>
+
+        <section id="speakers">
+            <div class="wrap">
+                <h2>Guests and speakers</h2>
+                <p class="lead">Industry talks open to all registered participants.</p>
+                <div class="people" id="people"></div>
+                <h2 style="margin-top:56px;font-size:1.6rem">Sponsors</h2>
+                <div class="spons"><span>NovaCloud</span><span>PixelForge</span><span>Gridwork</span><span>Orbit
+                        Labs</span><span>CodeMint</span></div>
+            </div>
+        </section>
+
+        <section id="news" style="background:var(--surf)">
+            <div class="wrap">
+                <h2>Updates</h2>
+                <p class="lead">Deadlines and changes appear here first.</p>
+                <div class="news">
+                    <article><time>1 Dec 2026</time>
+                        <h3>Registrations are open</h3>
+                        <p>Choose your events below. Team events need every member’s name.</p>
+                    </article>
+                    <article><time>20 Feb 2027</time>
+                        <h3>Early registration closes</h3>
+                        <p>Register before this date to get a place in capacity-limited workshops.</p>
+                    </article>
+                    <article><time>10 Mar 2027</time>
+                        <h3>Venue map published</h3>
+                        <p>Check the schedule for the room of each event.</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section id="register">
+            <div class="wrap two">
+                <div>
+                    <h2>Register</h2>
+                    <p class="lead">Choose an event and enter your details. Team size is checked against the event’s
+                        limit.</p>
+                </div>
+                <div id="regbox">
+                    <form id="reg" novalidate>
+                        <label>Event<select id="rev" name="event"></select><span class="err"
+                                data-for="event"></span></label>
+                        <label>Your name<input name="name" autocomplete="name"><span class="err"
+                                data-for="name"></span></label>
+                        <label>Email<input name="email" type="email" autocomplete="email"><span class="err"
+                                data-for="email"></span></label>
+                        <label>College<input name="college"><span class="err" data-for="college"></span></label>
+                        <label>Team size<input name="size" type="number" min="1" value="1"><span class="err"
+                                data-for="size"></span></label>
+                        <button class="btn" type="submit">Submit registration</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <section id="contact" style="background:var(--surf)">
+            <div class="wrap two">
+                <div>
+                    <h2>Contact</h2>
+                    <p class="lead">Help desk: techfest@college.example<br>Open 10 AM to 6 PM on weekdays.</p>
+                </div>
+                <div id="cbox">
+                    <form id="con" novalidate>
+                        <label>Name<input name="name"><span class="err" data-for="name"></span></label>
+                        <label>Email<input name="email" type="email"><span class="err" data-for="email"></span></label>
+                        <label>Message<textarea name="msg" rows="4"></textarea><span class="err"
+                                data-for="msg"></span></label>
+                        <button class="btn" type="submit">Send message</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="wrap">TechFest 2027 · Placeholder content: replace names, dates and venues with your fest’s details.
+        </div>
+    </footer>
+
+    <dialog id="dlg" aria-labelledby="dt">
+        <div id="dbody"></div>
+    </dialog>
+
+    <script>
+        const EV = [
+            { id: 1, n: "CodeClash", c: "Coding", day: 1, t: "10:00", v: "Lab 1", min: 1, max: 2, prize: "₹25,000", d: "Solve timed algorithm problems against the clock. Ranked by points and penalties.", r: "Bring your own laptop. Python, C++ and Java allowed." },
+            { id: 2, n: "Hack48", c: "Coding", day: 1, t: "14:00", v: "Main Auditorium", min: 2, max: 4, prize: "₹60,000", d: "Build a working prototype in 48 hours around a theme revealed on the day.", r: "Code must be written during the event. Open-source libraries allowed." },
+            { id: 3, n: "RoboSumo", c: "Robotics", day: 2, t: "10:30", v: "Ground Arena", min: 2, max: 5, prize: "₹30,000", d: "Two bots, one ring. Push the opponent out to win the round.", r: "Bots must fit in a 30 cm cube and weigh under 3 kg." },
+            { id: 4, n: "Line Follower", c: "Robotics", day: 2, t: "13:00", v: "Ground Arena", min: 1, max: 3, prize: "₹12,000", d: "Fastest autonomous bot across a track with turns and gaps wins.", r: "No remote control. Two attempts per team." },
+            { id: 5, n: "Prompt to Product", c: "AI", day: 2, t: "11:00", v: "Seminar Hall", min: 1, max: 3, prize: "₹20,000", d: "Turn a real campus problem into a working AI-powered tool in four hours.", r: "Demo to the judges is mandatory." },
+            { id: 6, n: "ML Workshop", c: "Workshop", day: 1, t: "11:30", v: "Lab 3", min: 1, max: 1, prize: "Certificate", d: "Train and evaluate your first image classifier, step by step.", r: "Limited to 60 seats. Bring a laptop with Python installed." },
+            { id: 7, n: "UI Sprint", c: "Design", day: 3, t: "10:00", v: "Design Studio", min: 1, max: 2, prize: "₹15,000", d: "Design a mobile app flow from a brief. Judged on clarity and usability.", r: "Figma files are submitted at the end of the session." },
+            { id: 8, n: "Pixel Arena", c: "Gaming", day: 3, t: "13:30", v: "Lab 2", min: 1, max: 1, prize: "₹10,000", d: "Knockout tournament. Bracket is shared at the help desk.", r: "Bring your own controller. Game is announced on Day 2." }];
+        const SP = [["Dr. Meera Iyer", "Principal Engineer, NovaCloud", "Building reliable systems at scale", "#7CF2C4"], ["Karan Malhotra", "Founder, PixelForge", "From dorm project to funded studio", "#FFD23F"], ["Anika Rao", "Research Scientist, Orbit Labs", "What AI can and can’t do yet", "#b9c1ff"]];
+        const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+        let cat = "All", day = 1;
+        // theme + menu
+        const root = document.documentElement;
+        $("#theme").onclick = () => { const dk = getComputedStyle(root).getPropertyValue("--bg").trim() === "#0D0F2B"; root.dataset.theme = dk ? "light" : "dark" };
+        const nav = $("#nav"), mb = $("#menu");
+        mb.onclick = () => { const o = nav.classList.toggle("open"); mb.setAttribute("aria-expanded", o) };
+        $$("nav a").forEach(a => a.addEventListener("click", () => { nav.classList.remove("open"); mb.setAttribute("aria-expanded", "false") }));
+        // countdown
+        const T = new Date("2027-03-12T09:00:00+05:30");
+        function tick() {
+            let x = Math.max(0, T - Date.now()) / 1000 | 0; const p = n => String(n).padStart(2, "0");
+            $("#d").textContent = x / 86400 | 0; $("#h").textContent = p(x % 86400 / 3600 | 0); $("#m").textContent = p(x % 3600 / 60 | 0); $("#s").textContent = p(x % 60)
+        }
+        tick(); setInterval(tick, 1000);
+        // events
+        const cats = ["All", ...new Set(EV.map(e => e.c))];
+        $("#chips").innerHTML = cats.map(c => `<button class="chip" aria-pressed="${c === cat}" data-c="${c}">${c}</button>`).join("");
+        $("#chips").onclick = e => { const b = e.target.closest("button"); if (!b) return; cat = b.dataset.c; $$(".chip").forEach(x => x.setAttribute("aria-pressed", x === b)); draw() };
+        $("#q").oninput = draw;
+        function draw() {
+            const q = $("#q").value.toLowerCase().trim();
+            const l = EV.filter(e => (cat === "All" || e.c === cat) && (e.n + e.d).toLowerCase().includes(q));
+            $("#cards").innerHTML = l.length ? l.map(e => `<button class="card" data-id="${e.id}"><span class="tag">${e.c}</span><h3>${e.n}</h3><span>${e.d}</span><span class="meta">Day ${e.day}, ${e.t} · ${e.v}</span></button>`).join("") : `<div class="empty">No events match “${q.replace(/</g, "&lt;")}”. Clear the search or pick another category.</div>`
+        }
+        $("#cards").onclick = e => { const c = e.target.closest(".card"); if (c) open(+c.dataset.id) };
+        function open(id) {
+            const e = EV.find(x => x.id === id);
+            $("#dbody").innerHTML = `<span class="tag">${e.c}</span><h3 id="dt">${e.n}</h3><p>${e.d}</p><dl><dt>When</dt><dd>Day ${e.day}, ${e.t}</dd><dt>Where</dt><dd>${e.v}</dd><dt>Team size</dt><dd>${e.min === e.max ? e.min : e.min + " to " + e.max}</dd><dt>Prize</dt><dd>${e.prize}</dd><dt>Rules</dt><dd>${e.r}</dd></dl><button class="btn" id="go">Register for this event</button> <button class="btn ghost" id="x">Close</button>`;
+            $("#dlg").showModal(); $("#x").onclick = () => $("#dlg").close();
+            $("#go").onclick = () => { $("#dlg").close(); $("#rev").value = id; location.hash = "register"; setTimeout(() => $("#reg [name=name]").focus(), 400) }
+        }
+        $("#dlg").addEventListener("click", e => { if (e.target.id === "dlg") e.target.close() });
+        // schedule
+        $("#tabs").innerHTML = [1, 2, 3].map(d => `<button role="tab" aria-selected="${d === 1}" data-d="${d}">Day ${d}</button>`).join("");
+        $("#tabs").onclick = e => { const b = e.target.closest("button"); if (!b) return; day = +b.dataset.d; $$("#tabs button").forEach(x => x.setAttribute("aria-selected", x === b)); sched() };
+        function sched() {
+            const l = EV.filter(e => e.day === day).sort((a, b) => a.t.localeCompare(b.t));
+            $("#tl").innerHTML = l.map(e => `<li><time>${e.t}</time><div><b>${e.n}</b><span>${e.c} · ${e.v}</span></div></li>`).join("")
+        }
+        // people
+        $("#people").innerHTML = SP.map(p => `<div class="person"><div class="av" style="background:${p[3]}">${p[0].split(" ").slice(-2).map(w => w[0]).join("")}</div><h3 style="font-size:1.25rem">${p[0]}</h3><p>${p[1]}</p><p><i>${p[2]}</i></p></div>`).join("");
+        // forms
+        $("#rev").innerHTML = `<option value="">Choose an event</option>` + EV.map(e => `<option value="${e.id}">${e.n}</option>`).join("");
+        function validate(f, rules) {
+            let ok = true; $$("#" + f.id + " .err").forEach(s => s.textContent = "");
+            for (const [k, fn] of Object.entries(rules)) { const m = fn(f.elements[k].value.trim()); if (m) { ok = false; f.querySelector(`[data-for=${k}]`).textContent = m } }
+            if (!ok) f.querySelector(".err:not(:empty)")?.parentElement.querySelector("input,select,textarea").focus(); return ok
+        }
+        const req = m => v => v ? "" : m, mail = v => /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v) ? "" : "Enter a valid email, like name@college.edu.";
+        $("#reg").onsubmit = e => {
+            e.preventDefault(); const f = e.target; const ev = EV.find(x => x.id == f.event.value);
+            const ok = validate(f, {
+                event: req("Choose an event."), name: req("Enter your name."), email: mail, college: req("Enter your college."),
+                size: v => { if (!ev) return ""; const n = +v; return n >= ev.min && n <= ev.max ? "" : `${ev.n} allows ${ev.min === ev.max ? ev.min : ev.min + " to " + ev.max} participants.` }
+            });
+            if (!ok) return; const id = "TF27-" + Math.random().toString(36).slice(2, 7).toUpperCase();
+            $("#regbox").innerHTML = `<div class="ok" role="status"><h3 style="font-size:1.6rem">You’re registered</h3><p>${f.name.value.replace(/</g, "&lt;")}, you’re in for <b>${ev.n}</b> (Day ${ev.day}, ${ev.t}, ${ev.v}).<br>Registration ID: <b>${id}</b></p><button class="btn" onclick="location.reload()">Register for another event</button></div>`
+        };
+        $("#con").onsubmit = e => {
+            e.preventDefault(); const f = e.target;
+            if (!validate(f, { name: req("Enter your name."), email: mail, msg: v => v.length >= 10 ? "" : "Write at least 10 characters so we can help." })) return;
+            $("#cbox").innerHTML = `<div class="ok" role="status"><h3 style="font-size:1.6rem">Message sent</h3><p>We’ll reply to ${f.email.value.replace(/</g, "&lt;")} within one working day.</p></div>`
+        };
+        // active nav on scroll
+        const io = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting) $$("nav a").forEach(a => a.classList.toggle("on", a.hash === "#" + en.target.id)) }), { rootMargin: "-40% 0px -55% 0px" });
+        $$("section[id]").forEach(s => io.observe(s));
+        draw(); sched();
+    </script>
+</body>
+
+</html>
